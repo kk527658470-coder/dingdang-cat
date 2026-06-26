@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#3d8fce" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="叮当猫" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>叮当猫</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+        if (window.caches) caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="叮当猫财经助手">
+        <div class="status-pill">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">待机中</span>
+        </div>
+
+        <a class="enroll-link" href="enroll.html">录入</a>
+
+        <div id="catAvatar" class="cat-avatar state-idle" role="img" aria-label="叮当猫">
+          <canvas id="characterCanvas" width="900" height="900" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <section class="identity-card" aria-label="身份识别">
+        <div class="identity-main">
+          <span>当前身份</span>
+          <strong id="identityLabel">未识别</strong>
+        </div>
+        <button id="cameraButton" type="button" hidden>重新识别</button>
+        <video id="identityVideo" playsinline muted></video>
+        <div id="identityHint" class="identity-hint">正在自动识别主人和可可。</div>
+        <div id="manualIdentity" class="manual-identity" hidden>
+          <button type="button" data-manual-id="father">我是主人</button>
+          <button type="button" data-manual-id="son">我是可可</button>
+          <button type="button" data-manual-id="unknown">陌生人</button>
+        </div>
+      </section>
+
+      <section class="answer-card" aria-label="叮当猫回答">
+        <div class="answer-title">叮当猫</div>
+        <p id="answerText">叮当猫正在看谁回来了。</p>
+      </section>
+
+      <button id="voiceButton" class="voice-button" type="button">🎤 语音输入</button>
+
+      <form id="chatForm" class="chat-form">
+        <input
+          id="userInput"
+          name="question"
+          type="text"
+          autocomplete="off"
+          placeholder="问叮当猫一个问题"
+        />
+        <button type="submit">发送</button>
+      </form>
+    </main>
+
+    <script src="vendor/face-api/face-api.min.js"></script>
+    <script src="face-recognition.js"></script>
+    <script src="app.js"></script>
+    <script src="identity.js"></script>
+  </body>
+</html>

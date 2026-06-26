@@ -1,0 +1,10 @@
+{
+  "name": "叮当猫财经助手",
+  "short_name": "叮当猫",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#edf6fb",
+  "theme_color": "#3d8fce",
+  "orientation": "portrait",
+  "icons": []
+}

@@ -1,0 +1,15 @@
+叮当猫 V8 正式版说明
+
+前端已经改为调用独立 Cloudflare Worker：
+https://dingdang-cat-brain.kk527658470.workers.dev/
+
+部署方式：
+1. 进入 Cloudflare Pages 项目 ddm。
+2. 创建部署。
+3. 上传本压缩包解压后的所有文件，不要上传最外层文件夹。
+4. 部署完成后打开 https://ddm-aqs.pages.dev 测试。
+
+注意：
+- OPENAI_API_KEY 必须设置在 Worker：dingdang-cat-brain 的变量和密钥中。
+- Pages 里的 OPENAI_API_KEY 不再关键，因为现在 GPT 由 Worker 调用。
+- 如果页面仍显示“云端大脑暂时没接通”，请先访问 Worker 地址确认是否在线。

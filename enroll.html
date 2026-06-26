@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#3d8fce" />
+    <title>叮当猫人脸录入</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="enroll.css" />
+  
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+        if (window.caches) caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
+      }
+    </script>
+  </head>
+  <body>
+    <main class="enroll-shell">
+      <header class="enroll-header">
+        <a href="index.html">返回叮当猫</a>
+        <h1>人脸录入</h1>
+        <p>本页面只在本机浏览器保存人脸特征，不上传云端。主人 father 和可可 son 各采集 5 张。</p>
+      </header>
+
+      <section class="enroll-camera">
+        <video id="enrollVideo" playsinline muted></video>
+        <canvas id="enrollOverlay"></canvas>
+      </section>
+
+      <section class="enroll-status">
+        <div id="modelStatus">模型未加载</div>
+        <div id="captureStatus">等待开始</div>
+      </section>
+
+      <section class="person-grid">
+        <article class="person-card">
+          <h2>主人 father</h2>
+          <p id="fatherCount">已录入 0 / 5</p>
+          <button type="button" data-person="father" class="capture-button">采集主人</button>
+          <button type="button" data-clear="father" class="secondary-button">清除主人</button>
+        </article>
+
+        <article class="person-card">
+          <h2>可可 son</h2>
+          <p id="sonCount">已录入 0 / 5</p>
+          <button type="button" data-person="son" class="capture-button">采集可可</button>
+          <button type="button" data-clear="son" class="secondary-button">清除可可</button>
+        </article>
+      </section>
+
+      <section class="enroll-actions">
+        <button id="startCameraButton" type="button">开启摄像头</button>
+        <button id="testIdentifyButton" type="button">测试识别</button>
+      </section>
+    </main>
+
+    <script src="vendor/face-api/face-api.min.js"></script>
+    <script src="face-recognition.js"></script>
+    <script src="enroll.js"></script>
+  </body>
+</html>
